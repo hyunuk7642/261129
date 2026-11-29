@@ -8,7 +8,7 @@ Microsoft 365 A3 학교 계정의 **Copilot**과 **Agent Builder**, **OneDrive**
 - `agent.html` Agent Builder + OneDrive 단계별 안내와 에이전트 안내(Instructions) 견본
 - `notebook.html` Copilot 전자 필기장 실습 (학교 계획서 22개 zip → 압축 풀어 참조로 넣기 → 지침 → 프롬프트)
 - `tools/neis-byte.html` 나이스 바이트 계산기
-- `materials/` 실습 자료 33개 — 엑셀 4개는 xlsx 그대로, 상담 STT 4개는 txt, 생기부 기재요령 요약은 md, 전자 필기장용 학교 계획서 묶음 1개는 zip, 나머지 23개는 PDF (모두 연수용 가상 자료, zip 없이 파일마다 바로 내려받기)
+- `materials/` 실습 자료 33개 — 엑셀 4개는 xlsx 그대로, 상담 STT 4개는 txt, 생기부 기재요령 요약은 md, 전자 필기장용 학교 계획서 묶음(블라인드 PDF 22개) 1개는 zip, 나머지 23개는 PDF (모두 연수용 가상 자료, zip 없이 파일마다 바로 내려받기)
 
 ## 고칠 곳
 
