@@ -123,6 +123,7 @@ body { font-size: 17px; line-height: 1.7; }
 
 /* ── 시작 페이지: 실습 자료 내려받기 ── */
 .downloads { margin-top: 28px; }
+.nb-download { margin: 0 0 40px; }   /* 전자 필기장: 제목 바로 아래, 첫 카드보다 위 */
 .downloads h2 { font-size: 20px; margin: 0 0 10px; }
 .dl-all { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
   width: 100%; font: inherit; text-align: left; cursor: pointer;
