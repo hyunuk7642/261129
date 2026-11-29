@@ -19,7 +19,7 @@ const NB_REF = '필기장의 참조 22개(메시지에 따로 첨부하지 않�
 window.NOTEBOOK = [
   /* ───────── 시작 전 ───────── */
   {
-    part: '알아 둘 점',
+    part: '알아 둘 점', place: 'aside',
     title: '전자 필기장은 무엇이 다른가',
     goal: '파일을 매번 3개씩 붙이는 대신, 자료 묶음을 한 번 넣어 두고 그 자료만 근거로 계속 묻는 작업 공간입니다.',
     checks: [
@@ -31,7 +31,7 @@ window.NOTEBOOK = [
     ]
   },
   {
-    part: '알아 둘 점',
+    part: '알아 둘 점', place: 'aside',
     title: 'A3 계정에서 꼭 알아 둘 것',
     goal: 'Copilot Chat 계정은 "직접 올린 파일"을 참조로 씁니다.',
     checks: [

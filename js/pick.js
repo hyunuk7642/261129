@@ -3,7 +3,7 @@
  * ------------------------------------------------------------------
  * - 평소에는 흑백. 클릭할 때만 색이 나옵니다(바로 전 색과는 다른 색).
  * - 카드·칸 상자: 클릭하면 색이 칠해지고, 한 번 더 클릭하면 지워집니다.
- * - 페이지로 가는 상자(바로가기·내려받기): 색이 잠깐 칠해진 뒤 이동합니다.
+ * - 페이지로 가는 상자(바로가기·목차·내려받기): 색이 잠깐 칠해진 뒤 이동합니다.
  * - 다른 스크립트(js/site.js의 복사 버튼)는 window.pickColor(요소)로 같은 색칠을 씁니다.
  */
 (function () {
@@ -11,7 +11,7 @@
 
   const COLORS = ['#f25022', '#7fba00', '#00a4ef', '#ffb900'];
   const TOGGLE = '.card, .rule-body > div, .flow li';            // 눌러서 켜고 끄는 상자
-  const LINKS = '.hub a, .dl-all, .dl-table a';  // 누르면 이동하는 상자
+  const LINKS = '.hub a, .quick a, #toc a, .dl-all, .dl-table a';  // 누르면 이동하는 상자
   const INNER = 'a, button, input, select, textarea, label, summary';
   let last = '';
 
