@@ -137,3 +137,52 @@ body { font-size: 17px; line-height: 1.7; }
 .dl-table ul { margin: 0; padding-left: 18px; }
 .dl-note { margin: 8px 0 0; font-size: 13px; color: var(--ink-2); line-height: 1.6; }
 @media (max-width: 760px) { .dl-table td:first-child { white-space: normal; } }
+
+/* ── Agent Builder: [세부 과정 보기] 버튼과 오른쪽 패널 (js/drawer.js) ──
+   평소에는 한 칼럼. 버튼을 누를 때만 오른쪽에서 패널이 열립니다(늘 떠 있는 칸이 아님). */
+.detail-btn { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%;
+  font: inherit; font-size: 16px; font-weight: 700; text-align: left; cursor: pointer;
+  border: 2px solid var(--line-strong); background: var(--paper); color: var(--ink); padding: 10px 14px; margin: 4px 0 6px; }
+.detail-btn:hover, .detail-btn:focus-visible, .detail-btn[aria-expanded="true"] { background: var(--ink); color: var(--paper); }
+
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 50; width: min(600px, 100vw);
+  display: flex; flex-direction: column; background: var(--paper); border-left: 2px solid var(--line-strong); }
+.drawer[hidden] { display: none; }
+.drawer-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+  padding: 16px 20px 14px; border-bottom: 2px solid var(--line-strong); }
+.drawer-tag { display: inline-block; font-size: 12px; font-weight: 800; background: var(--ink); color: var(--paper); padding: 2px 8px; }
+.drawer-title { font-size: 20px; line-height: 1.4; margin: 6px 0 0; }
+.drawer-title:focus { outline: none; }
+.drawer-close { flex: none; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+  border: 2px solid var(--line-strong); background: var(--paper); color: var(--ink); padding: 6px 14px; }
+.drawer-close:hover, .drawer-close:focus-visible { background: var(--ink); color: var(--paper); }
+.drawer-body { flex: 1; overflow: auto; padding: 4px 20px 40px; font-size: 16px; line-height: 1.75; }
+.drawer-body code { overflow-wrap: anywhere; }
+
+.d-step { display: flex; gap: 10px; align-items: flex-start; margin: 24px 0 10px; }
+.d-step p { margin: 0; font-weight: 600; }
+.d-num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px;
+  border: 2px solid var(--ink); font-weight: 800; font-size: 14px; margin-top: 1px; }
+.d-p { margin: 8px 0; }
+.d-h { font-size: 17px; margin: 28px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--line-strong); }
+.d-ul { margin: 8px 0; padding-left: 22px; }
+.d-ul li + li { margin-top: 4px; }
+.d-quote { margin: 10px 0; padding: 10px 14px; background: var(--tint); font-size: 15px; }
+.d-note { margin: 14px 0; padding: 12px 14px; border: 1px solid var(--line-strong); font-size: 15px; line-height: 1.7; }
+.d-note.strong { border-width: 2px; }
+.d-note-title { display: block; margin-bottom: 4px; }
+.d-fig { margin: 10px 0 18px; }
+.d-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.d-fig figcaption { margin-top: 6px; font-size: 14px; color: var(--ink-2); line-height: 1.6; }
+.d-code { margin: 10px 0 16px; border: 1px solid var(--line-strong); }
+.d-code-head { display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 700; }
+.d-code pre { margin: 0; padding: 12px; font-family: var(--font); font-size: 15px; line-height: 1.7; white-space: pre-wrap; max-height: 320px; overflow: auto; }
+.d-table-wrap { margin: 12px 0; overflow-x: auto; }
+.d-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.d-table th, .d-table td { border: 1px solid var(--line-strong); padding: 6px 8px; text-align: left; vertical-align: top; line-height: 1.55; }
+.d-table th { background: var(--tint); font-size: 13px; }
+.d-src { margin-top: 28px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
+
+/* 넓은 화면: 패널이 열리면 본문을 왼쪽으로 비켜서 카드와 패널을 나란히 봄 */
+@media (min-width: 1300px) { body.drawer-open { padding-right: 600px; } }
+@media print { .drawer, .detail-btn { display: none; } }
