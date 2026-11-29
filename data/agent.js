@@ -283,7 +283,7 @@ window.AGENT = [
     title: '③ 세특 초안 비서',
     goal: '역할·입력·출력·금지 4요소로 쓴 지침입니다. 기재요령 요약의 핵심 몇 줄을 안내에 덧붙이면 더 좋습니다.',
     prompts: ['agent_record'],
-    files: [{ label: '생기부 기재요령 요약.pdf', href: 'materials/record-guidelines.pdf', download: '생기부 기재요령 요약.pdf' }]
+    files: [{ label: '생기부 기재요령 요약.md', href: 'materials/record-guidelines.md', download: '생기부 기재요령 요약.md' }]
   },
   {
     part: 'PART 5. 바로 쓰는 안내(Instructions) 견본',
