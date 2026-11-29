@@ -6,8 +6,9 @@ Microsoft 365 A3 학교 계정의 **Copilot**과 **Agent Builder**, **OneDrive**
 - `index.html` 시작 페이지 (실습 자료 내려받기 표 · 자료 모두 내려받기 버튼)
 - `practice.html` Copilot 채팅 실습 (프롬프트 복사 · 실습 자료 내려받기)
 - `agent.html` Agent Builder + OneDrive 단계별 안내와 에이전트 안내(Instructions) 견본
+- `notebook.html` Copilot 전자 필기장 실습 (학교 계획서 22개 zip → 압축 풀어 참조로 넣기 → 지침 → 프롬프트)
 - `tools/neis-byte.html` 나이스 바이트 계산기
-- `materials/` 실습 자료 32개 — 엑셀 4개는 xlsx 그대로, 상담 STT 4개는 txt, 나머지 24개는 PDF (모두 연수용 가상 자료, zip 없이 파일마다 바로 내려받기)
+- `materials/` 실습 자료 33개 — 엑셀 4개는 xlsx 그대로, 상담 STT 4개는 txt, 생기부 기재요령 요약은 md, 전자 필기장용 학교 계획서 묶음 1개는 zip, 나머지 23개는 PDF (모두 연수용 가상 자료, zip 없이 파일마다 바로 내려받기)
 
 ## 고칠 곳
 
@@ -16,6 +17,7 @@ Microsoft 365 A3 학교 계정의 **Copilot**과 **Agent Builder**, **OneDrive**
 | 프롬프트 문구 | `data/prompts.js` |
 | Copilot 실습 카드 | `data/practice.js` |
 | Agent Builder 단계·견본 | `data/agent.js` |
+| 전자 필기장 실습 카드 | `data/notebook.js` |
 | 색·모양 | `css/base.css`, `css/pages.css` (흑백) · 클릭 색 `js/pick.js` |
 
 평소에는 흑백 검정 네모만 씁니다. 상자를 클릭하면 `#f25022` · `#7fba00` · `#00a4ef` · `#ffb900` 중 하나가 무작위로 칠해집니다.

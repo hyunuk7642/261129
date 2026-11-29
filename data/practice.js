@@ -113,12 +113,12 @@ window.PRACTICE = [
     title: '세특 초안과 바이트',
     goal: '관찰 메모 + 기재요령 = 파일 2개로 초안을 받고, 바이트는 계산기로 재서 숫자로 줄이게 합니다.',
     files: [
-      { label: '생기부 기재요령 요약.pdf', href: M + 'record-guidelines.pdf', download: '생기부 기재요령 요약.pdf' },
+      { label: '생기부 기재요령 요약.md', href: M + 'record-guidelines.md', download: '생기부 기재요령 요약.md' },
       { label: '발표 스크립트 STT(가상).xlsx — 관찰 메모 대신', href: M + 'presentation-stt.xlsx', download: '발표 스크립트 STT(가상).xlsx' },
       { label: '나이스 바이트 계산기', href: 'tools/neis-byte.html' }
     ],
     prompts: [
-      { id: 'record_draft', attach: ['발표 스크립트 STT.xlsx', '기재요령 요약.pdf'] },
+      { id: 'record_draft', attach: ['발표 스크립트 STT.xlsx', '기재요령 요약.md'] },
       { id: 'record_count', attach: [] },
       { id: 'record_trim', attach: [] }
     ],

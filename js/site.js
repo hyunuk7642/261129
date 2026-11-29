@@ -4,7 +4,8 @@
  * - <body data-source="PRACTICE"> 처럼 어떤 데이터를 쓸지 body에 적어 둡니다.
  * - 같은 part끼리 한 구역으로 묶습니다. 색은 쓰지 않고, 클릭할 때 js/pick.js가 칠합니다.
  * - 카드는 가운데 한 칼럼에 위에서 아래로 하나씩 놓습니다(데이터 순서 그대로).
- * - 프롬프트마다 [복사] 버튼과 "첨부 n/3" 표시가 붙습니다.
+ * - 프롬프트마다 [복사] 버튼과 "첨부 n/3" 표시가 붙습니다(attach가 글자면 "참조 …" — 전자 필기장).
+ * - detail: '키'가 있는 카드에는 [세부 과정 보기] 버튼이 붙고, 누르면 오른쪽 패널이 열립니다(js/drawer.js).
  */
 (function () {
   'use strict';
@@ -33,7 +34,10 @@
     const p = PROMPTS[item.id];
     if (!p) return `<div class="prompt"><pre>프롬프트 "${esc(item.id)}"를 찾을 수 없습니다.</pre></div>`;
     let attach = '';
-    if (Array.isArray(item.attach)) {
+    if (typeof item.attach === 'string') {
+      // 전자 필기장: 파일을 메시지마다 붙이지 않고 필기장 참조로 한 번 넣어 둔 경우
+      attach = `<div class="attach"><span class="lab">참조</span><span class="none">${esc(item.attach)}</span></div>`;
+    } else if (Array.isArray(item.attach)) {
       const n = item.attach.length;
       const chips = n
         ? item.attach.map(a => `<span class="chip">${esc(a)}</span>`).join('')
@@ -53,6 +57,16 @@
     return items && items.length ? `<ul class="${cls}">${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
   }
 
+  // 오른쪽 패널을 여는 버튼: 화면 사진이 몇 장인지 함께 보여 줍니다.
+  function detailBtn(c) {
+    const steps = window.AGENT_STEPS || {};
+    const d = c.detail && steps[c.detail];
+    if (!d) return '';
+    const shots = d.blocks.filter(b => b.t === 'img').length;
+    const label = shots ? `세부 과정 보기 — 화면 사진 ${shots}장` : '세부 과정 보기';
+    return `<button type="button" class="detail-btn" data-detail="${esc(c.detail)}" aria-controls="drawer" aria-expanded="false">${label} <span aria-hidden="true">→</span></button>`;
+  }
+
   function cardHTML(c) {
     const files = (c.files || []).map(f => {
       if (!f.href) return `<li>${esc(f.label)}</li>`;
@@ -68,6 +82,7 @@
         <h3>${esc(c.title)}</h3>
         ${c.goal ? `<p class="goal">${esc(c.goal)}</p>` : ''}
         ${c.todo ? `<p class="todo">${esc(c.todo)}</p>` : ''}
+        ${detailBtn(c)}
         ${how ? `<div class="block"><h4>따라 하기</h4>${how}</div>` : ''}
         ${files ? `<div class="block"><h4>자료</h4><ul class="files">${files}</ul></div>` : ''}
         ${prompts ? `<div class="block"><h4>프롬프트</h4>${prompts}</div>` : ''}

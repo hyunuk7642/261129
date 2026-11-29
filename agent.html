@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="css/pages.css">
 </head>
 <body data-source="AGENT">
-  <!-- 카드 내용은 data/agent.js, 프롬프트 문구는 data/prompts.js에 있습니다. -->
+  <!-- 카드 내용은 data/agent.js, 프롬프트 문구는 data/prompts.js, [세부 과정 보기] 패널 내용은 data/agent-steps.js에 있습니다. -->
   <div class="shell">
     <header class="shell-head page-head">
       <div class="kicker">2 · Agent Builder &nbsp;·&nbsp; 3 · OneDrive 연결</div>
@@ -20,15 +20,29 @@
     <main id="cards"></main>
 
     <footer class="shell-foot page-foot">
-      <nav class="page-links" aria-label="바로가기"><a href="index.html">처음으로</a> · <a href="practice.html">Copilot 실습 안내</a> · <a href="tools/neis-byte.html">바이트 계산기</a></nav>
+      <nav class="page-links" aria-label="바로가기"><a href="index.html">처음으로</a> · <a href="practice.html">Copilot 실습 안내</a> · <a href="notebook.html">전자 필기장</a> · <a href="tools/neis-byte.html">바이트 계산기</a></nav>
       출처: Notion 「성신여고 Agent Builder 261015」(영상 기록), 「신진과학기술고등학교 연수」(senGPT + OneDrive), Microsoft Learn — Agent Builder 지식 원본·공유, Copilot Chat 에이전트 라이선스.
       화면 이름은 Microsoft가 자주 바꿉니다. 메뉴가 다르게 보이면 비슷한 이름을 찾거나 학교 관리자에게 문의하세요.
     </footer>
   </div>
 
+  <!-- 오른쪽 세부 과정 패널: 카드의 [세부 과정 보기]를 누르면 열립니다 (js/drawer.js) -->
+  <aside class="drawer" id="drawer" role="dialog" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-head">
+      <div>
+        <span class="drawer-tag"></span>
+        <h2 class="drawer-title" id="drawer-title" tabindex="-1"></h2>
+      </div>
+      <button type="button" class="drawer-close">닫기</button>
+    </div>
+    <div class="drawer-body"></div>
+  </aside>
+
   <script src="data/prompts.js"></script>
   <script src="data/agent.js"></script>
+  <script src="data/agent-steps.js"></script>
   <script src="js/site.js"></script>
+  <script src="js/drawer.js"></script>
   <script src="js/pick.js"></script>
 </body>
 </html>
