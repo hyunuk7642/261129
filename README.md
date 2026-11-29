@@ -7,7 +7,7 @@ Microsoft 365 A3 학교 계정의 **Copilot**과 **Agent Builder**, **OneDrive**
 - `practice.html` Copilot 채팅 실습 (프롬프트 복사 · 실습 자료 내려받기)
 - `agent.html` Agent Builder + OneDrive 단계별 안내와 에이전트 안내(Instructions) 견본
 - `tools/neis-byte.html` 나이스 바이트 계산기
-- `materials/` 실습 자료 32개 — 엑셀 4개는 xlsx 그대로, 나머지 28개는 PDF (모두 연수용 가상 자료, zip 없이 파일마다 바로 내려받기)
+- `materials/` 실습 자료 32개 — 엑셀 4개는 xlsx 그대로, 상담 STT 4개는 txt, 나머지 24개는 PDF (모두 연수용 가상 자료, zip 없이 파일마다 바로 내려받기)
 
 ## 고칠 곳
 

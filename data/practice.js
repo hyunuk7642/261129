@@ -6,7 +6,6 @@
  *
  * 카드 필드
  *   part    : 구역 이름(같은 이름끼리 한 구역)
- *   place   : 'aside'이면 오른쪽 칸에 고정
  *   files   : [{ label, href, download }]       (href가 없으면 글자만)
  *   prompts : ['프롬프트 id'] 또는 [{ id, attach: ['붙일 파일', ...] }]
  *             attach가 [] 이면 "첨부 없음(같은 대화에서 이어서)"으로 표시합니다.
@@ -14,9 +13,9 @@
  */
 const M = 'materials/';
 window.PRACTICE = [
-  /* ───────── 오른쪽 고정 칸 ───────── */
+  /* ───────── 시작 전 ───────── */
   {
-    part: '시작 전', place: 'aside',
+    part: '시작 전',
     title: 'Copilot 들어가기와 안전 원칙',
     goal: '학교 계정으로 로그인하고, 무엇을 올리면 안 되는지 확인합니다.',
     checks: [
@@ -28,7 +27,7 @@ window.PRACTICE = [
     ]
   },
   {
-    part: '시작 전', place: 'aside',
+    part: '시작 전',
     title: '파일은 한 번에 3개까지',
     goal: '첨부 칸이 3개라고 생각하고, 넘치면 아래 방법 중 하나를 고릅니다.',
     checks: [
@@ -97,16 +96,16 @@ window.PRACTICE = [
   {
     part: '2. 학교생활기록부',
     title: '상담 녹음 → 누가기록',
-    goal: '상담 STT(PDF)에서 기록에 남길 사실만 골라 500바이트 누가기록을 받습니다. 한 번에 학생 1명씩.',
+    goal: '상담 STT(txt)에서 기록에 남길 사실만 골라 500바이트 누가기록을 받습니다. 한 번에 학생 1명씩.',
     files: [
-      { label: '권나윤 상담 내용(가상).pdf', href: M + 'counsel-1.pdf', download: '권나윤 상담 내용(가상).pdf' },
-      { label: '정하준 상담 내용(가상).pdf', href: M + 'counsel-2.pdf', download: '정하준 상담 내용(가상).pdf' },
-      { label: '최지우 상담 내용(가상).pdf', href: M + 'counsel-3.pdf', download: '최지우 상담 내용(가상).pdf' },
-      { label: '한지민 상담 내용(가상).pdf', href: M + 'counsel-4.pdf', download: '한지민 상담 내용(가상).pdf' },
+      { label: '권나윤 상담 내용(가상).txt', href: M + 'counsel-1.txt', download: '권나윤 상담 내용(가상).txt' },
+      { label: '정하준 상담 내용(가상).txt', href: M + 'counsel-2.txt', download: '정하준 상담 내용(가상).txt' },
+      { label: '최지우 상담 내용(가상).txt', href: M + 'counsel-3.txt', download: '최지우 상담 내용(가상).txt' },
+      { label: '한지민 상담 내용(가상).txt', href: M + 'counsel-4.txt', download: '한지민 상담 내용(가상).txt' },
       { label: '기초조사(가상).xlsx — 행동특성 쓸 때 함께', href: M + 'basic-survey.xlsx', download: '기초조사(가상).xlsx' },
       { label: '나이스 바이트 계산기', href: 'tools/neis-byte.html' }
     ],
-    prompts: [{ id: 'counsel_record', attach: ['권나윤 상담 내용.pdf'] }],
+    prompts: [{ id: 'counsel_record', attach: ['권나윤 상담 내용.txt'] }],
     checks: ['AI가 센 바이트를 계산기로 한 번 더 확인', '성별·가정 이야기 같은 민감한 내용이 빠졌는지']
   },
   {
