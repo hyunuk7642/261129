@@ -187,3 +187,30 @@ body { font-size: 17px; line-height: 1.7; }
 /* 넓은 화면: 패널이 열리면 본문을 왼쪽으로 비켜서 카드와 패널을 나란히 봄 */
 @media (min-width: 1300px) { body.drawer-open { padding-right: 600px; } }
 @media print { .drawer, .detail-btn { display: none; } }
+
+/* ── 마우스를 올리면 나타나는 Microsoft 로고 모양(네 색 네모 2×2) — MS 연수라서(사용자 요청) ──
+   평소에는 흑백 그대로. 마우스를 올리거나 키보드로 고를 때만 상자 오른쪽 위에 나타납니다.
+   이미지 파일 없이 SVG 한 장으로 그립니다. 색은 base.css의 네 색과 같습니다. */
+:root {
+  --ms-logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 23 23'%3E%3Cpath fill='%23f25022' d='M1 1h10v10H1z'/%3E%3Cpath fill='%237fba00' d='M12 1h10v10H12z'/%3E%3Cpath fill='%2300a4ef' d='M1 12h10v10H1z'/%3E%3Cpath fill='%23ffb900' d='M12 12h10v10H12z'/%3E%3C/svg%3E");
+}
+.hub a, .dl-all, .detail-btn { position: relative; }
+.hub a::after, .dl-all::after {
+  content: ''; position: absolute; top: 16px; right: 18px; width: 24px; height: 24px;
+  background: var(--ms-logo) center / contain no-repeat;
+  opacity: 0; transform: scale(0.6); transition: opacity 0.15s, transform 0.15s; pointer-events: none;
+}
+.hub a { padding-right: 56px; }
+.dl-all { padding-right: 60px; }
+.hub a:hover::after, .hub a:focus-visible::after,
+.dl-all:hover::after, .dl-all:focus-visible::after { opacity: 1; transform: scale(1); }
+/* [세부 과정 보기]: 화살표 오른쪽 자리에 나타남(자리는 늘 비워 두어 글자가 밀리지 않게) */
+.detail-btn::after {
+  content: ''; flex: none; width: 20px; height: 20px;
+  background: var(--ms-logo) center / contain no-repeat;
+  opacity: 0; transform: scale(0.6); transition: opacity 0.15s, transform 0.15s;
+}
+.detail-btn:hover::after, .detail-btn:focus-visible::after { opacity: 1; transform: scale(1); }
+.detail-btn > span[aria-hidden] { margin-left: auto; }
+@media (prefers-reduced-motion: reduce) { .hub a::after, .dl-all::after, .detail-btn::after { transition: none; } }
+@media print { .hub a::after, .dl-all::after, .detail-btn::after { display: none; } }
