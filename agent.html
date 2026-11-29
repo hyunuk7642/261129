@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Builder + OneDrive — 나만의 에이전트 만들기</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-source="AGENT">
+  <!-- 카드 내용은 data/agent.js, 프롬프트 문구는 data/prompts.js에 있습니다. -->
+  <div class="shell">
+    <header class="shell-head page-head">
+      <div class="kicker">2 · Agent Builder &nbsp;·&nbsp; 3 · OneDrive 연결</div>
+      <h1>Agent Builder로 나만의 에이전트 만들기</h1>
+      <p>Prompt Coach로 지시문을 만들고, Agent Builder로 「소크라테스 학습 코치」를 만든 뒤,
+         OneDrive 파일 요청 링크로 학생 보고서를 제출받아 / 로 3명씩 피드백합니다. 끝에는 바로 쓰는 안내 견본 5가지가 있습니다.</p>
+    </header>
+
+    <aside class="nav-col">
+      <div class="sticky">
+        <h4 class="col-title">목차</h4>
+        <nav id="toc" aria-label="Agent Builder 목차"></nav>
+        <h4 class="col-title">바로가기</h4>
+        <div class="quick">
+          <a href="index.html">처음으로</a>
+          <a href="practice.html">Copilot 실습 안내</a>
+          <a href="tools/neis-byte.html">바이트 계산기</a>
+        </div>
+      </div>
+    </aside>
+
+    <main id="cards"></main>
+
+    <aside class="info-col">
+      <div class="sticky"><div id="aside"></div></div>
+    </aside>
+
+    <footer class="shell-foot page-foot">
+      출처: Notion 「성신여고 Agent Builder 261015」(영상 기록), 「신진과학기술고등학교 연수」(senGPT + OneDrive), Microsoft Learn — Agent Builder 지식 원본·공유, Copilot Chat 에이전트 라이선스.
+      화면 이름은 Microsoft가 자주 바꿉니다. 메뉴가 다르게 보이면 비슷한 이름을 찾거나 학교 관리자에게 문의하세요.
+    </footer>
+  </div>
+
+  <script src="data/prompts.js"></script>
+  <script src="data/agent.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/pick.js"></script>
+</body>
+</html>

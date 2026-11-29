@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Copilot으로 교사 업무 가볍게</title>
+  <meta name="description" content="Microsoft 365 A3 학교 계정의 Copilot과 Agent Builder로 교사 업무를 줄이는 실습 안내와 프롬프트 모음">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div class="page">
+    <header class="page-head hero">
+      <div class="kicker">Microsoft 365 A3 학교 계정 · Copilot · Agent Builder · OneDrive</div>
+      <h1>Copilot으로 교사 업무 가볍게</h1>
+      <p>Copilot 채팅으로 시작하고, Agent Builder로 나만의 비서를 만들고, OneDrive로 학생 제출물까지 이어 봅니다.
+         모든 프롬프트는 [복사]해서 바로 붙여 넣을 수 있습니다.</p>
+    </header>
+
+    <nav class="hub" aria-label="바로가기">
+      <a href="practice.html">
+        <span class="num">1 · Copilot 채팅</span>
+        <strong>실습 안내</strong>
+        <span>채점·문항·누가기록·세특·가정통신문·명단·품의 — 첨부 파일 3개 이하로 짠 프롬프트</span>
+      </a>
+      <a href="agent.html">
+        <span class="num">2 · Agent Builder</span>
+        <strong>나만의 에이전트 만들기</strong>
+        <span>Prompt Coach로 지시문 만들기 → Agent Builder로 만들고 고치기 → 공유</span>
+      </a>
+      <a href="agent.html#part-3">
+        <span class="num">3 · OneDrive 연결</span>
+        <strong>제출받고 피드백하기</strong>
+        <span>파일 요청 링크로 학생 보고서를 모으고, / 로 3명씩 불러와 피드백</span>
+      </a>
+      <a href="tools/neis-byte.html">
+        <span class="num">4 · 도구</span>
+        <strong>나이스 바이트 계산기</strong>
+        <span>세특 분량 확인 · AI에게 "몇 바이트 줄여 줘"라고 보낼 문장 만들기</span>
+      </a>
+    </nav>
+
+    <section class="downloads" aria-labelledby="dl-title">
+      <h2 id="dl-title">실습 자료 내려받기</h2>
+      <button type="button" class="dl-all" id="dl-all" data-count="32">
+        <strong>PDF 32개 모두 내려받기</strong>
+        <span>파일마다 따로 받아집니다 · 브라우저가 "여러 파일 다운로드"를 물으면 [허용]</span>
+      </button>
+      <table class="dl-table">
+        <thead><tr><th scope="col">실습</th><th scope="col">PDF (누르면 바로 내려받기)</th></tr></thead>
+        <tbody>
+          <tr><td>01 채점·피드백</td><td><ul>
+            <li><a href="materials/teacher-rubric.pdf" download="수행평가 채점 기준(가상).pdf">수행평가 채점 기준(가상).pdf</a></li>
+            <li>김서연: <a href="materials/work-1-inquiry-plan.pdf" download="탐구계획서_김서연(가상).pdf">탐구계획서</a> · <a href="materials/work-1-lab-plan.pdf" download="가상실험계획서_김서연(가상).pdf">가상실험계획서</a> · <a href="materials/work-1-lab-report.pdf" download="가상실험보고서_김서연(가상).pdf">가상실험보고서</a> · <a href="materials/work-1-slides.pdf" download="현대물리발표_김서연(가상).pdf">발표자료</a></li>
+            <li>이준혁: <a href="materials/work-2-inquiry-plan.pdf" download="탐구계획서_이준혁(가상).pdf">탐구계획서</a> · <a href="materials/work-2-lab-plan.pdf" download="가상실험계획서_이준혁(가상).pdf">가상실험계획서</a> · <a href="materials/work-2-lab-report.pdf" download="가상실험보고서_이준혁(가상).pdf">가상실험보고서</a> · <a href="materials/work-2-slides.pdf" download="현대물리발표_이준혁(가상).pdf">발표자료</a></li>
+            <li>박지우: <a href="materials/work-3-inquiry-plan.pdf" download="탐구계획서_박지우(가상).pdf">탐구계획서</a> · <a href="materials/work-3-lab-plan.pdf" download="가상실험계획서_박지우(가상).pdf">가상실험계획서</a> · <a href="materials/work-3-lab-report.pdf" download="가상실험보고서_박지우(가상).pdf">가상실험보고서</a> · <a href="materials/work-3-slides.pdf" download="현대물리발표_박지우(가상).pdf">발표자료</a></li>
+            <li>최민준: <a href="materials/work-4-inquiry-plan.pdf" download="탐구계획서_최민준(가상).pdf">탐구계획서</a> · <a href="materials/work-4-lab-plan.pdf" download="가상실험계획서_최민준(가상).pdf">가상실험계획서</a> · <a href="materials/work-4-lab-report.pdf" download="가상실험보고서_최민준(가상).pdf">가상실험보고서</a> · <a href="materials/work-4-slides.pdf" download="현대물리발표_최민준(가상).pdf">발표자료</a></li>
+          </ul></td></tr>
+          <tr><td>02 상담 누가기록</td><td><ul>
+            <li>상담 STT: <a href="materials/counsel-1.pdf" download="권나윤 상담 내용(가상).pdf">권나윤</a> · <a href="materials/counsel-2.pdf" download="정하준 상담 내용(가상).pdf">정하준</a> · <a href="materials/counsel-3.pdf" download="최지우 상담 내용(가상).pdf">최지우</a> · <a href="materials/counsel-4.pdf" download="한지민 상담 내용(가상).pdf">한지민</a></li>
+            <li><a href="materials/basic-survey.pdf" download="기초조사(가상).pdf">기초조사(가상).pdf</a></li>
+          </ul></td></tr>
+          <tr><td>03 세특 초안</td><td><ul>
+            <li><a href="materials/record-guidelines.pdf" download="생기부 기재요령 요약.pdf">생기부 기재요령 요약.pdf</a></li>
+            <li><a href="materials/presentation-stt.pdf" download="발표 스크립트 STT(가상).pdf">발표 스크립트 STT(가상).pdf</a></li>
+          </ul></td></tr>
+          <tr><td>04 명단 정리</td><td><ul>
+            <li><a href="materials/messy-roster.pdf" download="학생 명단 정제 전(가상).pdf">학생 명단 정제 전(가상).pdf</a></li>
+          </ul></td></tr>
+          <tr><td>05 물품 구입 품의</td><td><ul>
+            <li>상품 화면: <a href="materials/purchase-item-1.pdf" download="상품 화면 1.pdf">1</a> · <a href="materials/purchase-item-2.pdf" download="상품 화면 2.pdf">2</a> · <a href="materials/purchase-item-3.pdf" download="상품 화면 3.pdf">3</a> · <a href="materials/purchase-item-4.pdf" download="상품 화면 4.pdf">4</a> · <a href="materials/purchase-item-5.pdf" download="상품 화면 5.pdf">5</a></li>
+            <li><a href="materials/purchase-form.pdf" download="품목내역 양식.pdf">품목내역 양식.pdf</a></li>
+            <li><a href="materials/purchase-memo-example.pdf" download="품의 수문 예시.pdf">품의 수문 예시.pdf</a></li>
+          </ul></td></tr>
+        </tbody>
+      </table>
+      <p class="dl-note">모두 연수용 가상 자료이고, 압축 없이 PDF로 바로 받습니다. Copilot에 붙일 때도 이 PDF를 그대로 올리면 됩니다(한 메시지에 3개까지). 교과서 PDF와 가정통신문은 선생님 자료를 씁니다.</p>
+    </section>
+
+    <section class="rule" aria-labelledby="rule-title">
+      <div class="rule-head">
+        <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>
+        <h2 id="rule-title">Copilot은 한 메시지에 파일 3개까지</h2>
+      </div>
+      <div class="rule-body">
+        <div><b>나눠 보내기</b>3개씩 차례로 올립니다. 같은 대화 안에서는 앞에서 올린 파일을 계속 참고합니다.</div>
+        <div><b>안내에 넣기</b>루브릭·기재요령처럼 매번 쓰는 기준은 에이전트 안내에 글로 넣어 파일 칸을 아낍니다.</div>
+        <div><b>/ 로 불러오기</b>OneDrive에 모인 학생 제출물은 입력창에 / 를 쳐서 3명씩 붙입니다.</div>
+        <div><b>합치기</b>엑셀 여러 개는 시트로 합친 통합 문서 1개로 만들어 두면 다음부터 1개로 끝납니다.</div>
+      </div>
+    </section>
+
+    <section class="flow" aria-labelledby="flow-title">
+      <h2 id="flow-title">오늘의 흐름</h2>
+      <ol>
+        <li><b>Copilot 채팅</b>파일 3개 이하로 업무 초안 받기</li>
+        <li><b>Prompt Coach</b>만들고 싶은 에이전트를 말로 설명</li>
+        <li><b>Agent Builder</b>붙여 넣기 → 테스트 → 안내 고치기</li>
+        <li><b>OneDrive 파일 요청</b>제출 링크를 안내에 넣기</li>
+        <li><b>/ 로 피드백</b>제출물 3명씩 읽고 피드백</li>
+        <li><b>공유</b>채팅 링크로 학생·동료에게</li>
+      </ol>
+    </section>
+
+    <footer class="page-foot">
+      출처: 2026. 11. 27. 성수고 교직원 연수 자료의 교사 실습(senGPT 실습을 Copilot에 맞게 다시 짬), Notion 「성신여고 Agent Builder 261015」·「신진과학기술고등학교 연수」, Microsoft Learn(Agent Builder·Copilot Chat 라이선스).
+      Agent Builder 메뉴와 지식 원본 종류는 학교 라이선스와 관리자 설정에 따라 다를 수 있습니다.
+    </footer>
+  </div>
+  <script src="js/pick.js"></script>
+  <script src="js/downloads.js"></script>
+</body>
+</html>
