@@ -10,9 +10,9 @@
  *   step : 'STEP 1' 같은 꼬리표     todo : 할 일 → 결과 한 줄     how : 따라 하기 순서
  */
 window.AGENT = [
-  /* ───────── 오른쪽 고정 칸 ───────── */
+  /* ───────── 시작 전 ───────── */
   {
-    part: '알아 둘 점', place: 'aside',
+    part: '알아 둘 점',
     title: 'A3 학교 계정에서 되는 것',
     goal: 'A3에는 Microsoft Copilot Chat이 들어 있습니다. 에이전트는 무엇을 근거로 삼느냐에 따라 달라집니다.',
     checks: [
@@ -23,7 +23,7 @@ window.AGENT = [
     ]
   },
   {
-    part: '알아 둘 점', place: 'aside',
+    part: '알아 둘 점',
     title: '구성 칸 한눈에',
     goal: 'Agent Builder 오른쪽 [구성] 탭의 칸입니다.',
     checks: [
@@ -36,7 +36,7 @@ window.AGENT = [
     ]
   },
   {
-    part: '알아 둘 점', place: 'aside',
+    part: '알아 둘 점',
     title: '파일 3개 규칙과 에이전트',
     goal: '에이전트를 쓰면 파일 칸을 아낄 수 있습니다.',
     checks: [

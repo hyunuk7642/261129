@@ -6,7 +6,6 @@
  *
  * 카드 필드
  *   part    : 구역 이름(같은 이름끼리 한 구역)
- *   place   : 'aside'이면 오른쪽 칸에 고정
  *   files   : [{ label, href, download }]       (href가 없으면 글자만)
  *   prompts : ['프롬프트 id'] 또는 [{ id, attach: ['붙일 파일', ...] }]
  *             attach가 [] 이면 "첨부 없음(같은 대화에서 이어서)"으로 표시합니다.
@@ -14,9 +13,9 @@
  */
 const M = 'materials/';
 window.PRACTICE = [
-  /* ───────── 오른쪽 고정 칸 ───────── */
+  /* ───────── 시작 전 ───────── */
   {
-    part: '시작 전', place: 'aside',
+    part: '시작 전',
     title: 'Copilot 들어가기와 안전 원칙',
     goal: '학교 계정으로 로그인하고, 무엇을 올리면 안 되는지 확인합니다.',
     checks: [
@@ -28,7 +27,7 @@ window.PRACTICE = [
     ]
   },
   {
-    part: '시작 전', place: 'aside',
+    part: '시작 전',
     title: '파일은 한 번에 3개까지',
     goal: '첨부 칸이 3개라고 생각하고, 넘치면 아래 방법 중 하나를 고릅니다.',
     checks: [

@@ -1,18 +1,22 @@
 /*
  * pages.css — 시작 페이지, 실습 안내, Agent Builder 안내, 바이트 계산기가 함께 쓰는 스타일
  * 평소에는 흑백만. 상자를 클릭하면 .is-picked(css/base.css)로 무작위 색이 칠해집니다.
+ * 모든 페이지는 가운데 한 칼럼(글 폭 720px)입니다. 왼쪽·오른쪽 칸은 두지 않습니다(사용자 요청).
  */
-.page { max-width: 960px; margin: 0 auto; padding: 48px 24px 96px; }
+:root { --col: 720px; }
+body { font-size: 17px; line-height: 1.7; }
+.page { max-width: calc(var(--col) + 48px); margin: 0 auto; padding: 48px 24px 96px; }
+.page.wide { max-width: 1008px; }   /* 바이트 계산기: 입력 칸 옆에 결과 칸이 붙어 있어야 해서 넓게 */
 
 .page-head { border-bottom: 2px solid var(--line-strong); padding-bottom: 18px; margin-bottom: 24px; }
 .page-head .kicker { font-size: 14px; color: var(--ink-2); font-weight: 600; }
-.page-head h1 { font-size: 32px; margin: 6px 0 8px; letter-spacing: -0.01em; }
-.page-head p { margin: 0; color: var(--ink-2); line-height: 1.6; }
+.page-head h1 { font-size: 32px; margin: 6px 0 8px; letter-spacing: -0.01em; line-height: 1.3; }
+.page-head p { margin: 0; color: var(--ink-2); line-height: 1.75; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 /* ── 시작 페이지 ───────────────────────────────────────── */
 .hero h1 { font-size: 40px; }
-.hub { display: grid; gap: 12px; margin-top: 8px; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+.hub { display: grid; gap: 12px; margin-top: 8px; grid-template-columns: 1fr; }
 .hub a { display: block; text-decoration: none; border: 2px solid var(--line-strong); padding: 18px 20px; }
 .hub a:hover, .hub a:focus-visible { background: var(--ink); color: var(--paper); }
 .hub .num { font-size: 13px; font-weight: 700; color: var(--ink-2); }
@@ -24,16 +28,15 @@
 .rule { margin-top: 28px; border: 2px solid var(--line-strong); }
 .rule-head { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line-strong); }
 .rule-head h2 { margin: 0; font-size: 20px; }
-.rule-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-.rule-body div { padding: 14px 16px; line-height: 1.6; font-size: 15px; }
-.rule-body div + div { border-left: 1px solid var(--line); }
+.rule-body div { padding: 14px 16px; line-height: 1.7; font-size: 16px; }
+.rule-body div + div { border-top: 1px solid var(--line); }
 .rule-body b { display: block; margin-bottom: 2px; }
 
 .flow { margin-top: 28px; }
 .flow h2 { font-size: 20px; margin: 0 0 10px; }
-.flow ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); border: 1px solid var(--line-strong); }
-.flow li { padding: 12px 14px; font-size: 14px; line-height: 1.55; }
-.flow li + li { border-left: 1px solid var(--line); }
+.flow ol { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line-strong); }
+.flow li { padding: 12px 16px; font-size: 16px; line-height: 1.7; }
+.flow li + li { border-top: 1px solid var(--line); }
 .flow li b { display: block; font-size: 15px; margin-bottom: 2px; }
 
 /* 파일 3개 표시: 칸 세 개 중 쓴 만큼 칠합니다 */
@@ -43,85 +46,47 @@
 
 .page-foot { margin-top: 40px; font-size: 13px; color: var(--ink-3); border-top: 1px solid var(--line); padding-top: 12px; line-height: 1.7; }
 
-/* ── 실습 안내·Agent Builder: 넓은 화면 3단 레이아웃 ──────────
-   [왼쪽 목차 210px] [가운데 카드] [오른쪽 늘 보이는 원칙 290px]   */
-.shell {
-  max-width: 1480px; margin: 0 auto; padding: 40px 32px 80px;
-  display: grid;
-  grid-template-columns: 210px minmax(0, 1fr) 290px;
-  grid-template-areas: "head head head" "nav main info" "foot foot foot";
-  column-gap: 32px;
-}
-.shell-head { grid-area: head; }
-.nav-col { grid-area: nav; }
-#cards { grid-area: main; min-width: 0; }
-.info-col { grid-area: info; }
-.shell-foot { grid-area: foot; }
-.sticky { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow: auto; }
-
-.col-title { font-size: 12px; color: var(--ink-2); font-weight: 700; letter-spacing: 0.04em; margin: 0 0 8px; }
-#toc { display: flex; flex-direction: column; margin-bottom: 24px; }
-#toc a { text-decoration: none; font-size: 14px; border-left: 3px solid var(--line); padding: 8px 10px; line-height: 1.4; }
-#toc a:hover { background: var(--tint); }
-#toc a.active { background: var(--ink); color: var(--paper); border-left-color: var(--ink); font-weight: 700; }
-.quick { display: flex; flex-direction: column; gap: 6px; }
-.quick a { font-size: 14px; text-decoration: none; border: 1px solid var(--line-strong); padding: 6px 10px; }
-.quick a:hover { background: var(--ink); color: var(--paper); }
+/* ── 실습 안내·Agent Builder: 가운데 한 칼럼 ──────────────── */
+.shell { max-width: calc(var(--col) + 64px); margin: 0 auto; padding: 48px 32px 96px; }
+.page-links { margin-bottom: 8px; font-size: 15px; color: var(--ink); }
+.page-links a { font-weight: 600; }
 
 /* 구역 */
-.part { margin-bottom: 48px; scroll-margin-top: 16px; }
+.part { margin-bottom: 56px; scroll-margin-top: 16px; }
 .part > h2 { font-size: 22px; margin: 0 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--line-strong); display: flex; align-items: center; gap: 10px; }
-.part-intro { margin: 0 0 16px; color: var(--ink-2); line-height: 1.6; }
-.part .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 16px; align-items: start; }
-.part .cards.one { grid-template-columns: 1fr; }
+.part-intro { margin: 0 0 16px; color: var(--ink-2); line-height: 1.75; }
+.part .cards { display: grid; grid-template-columns: 1fr; gap: 20px; }
 
 /* 카드 */
-.card { border: 1px solid var(--line); padding: 18px 20px; }
-.card h3 { font-size: 19px; margin: 0 0 6px; }
+.card { border: 1px solid var(--line); padding: 22px 24px; }
+.card h3 { font-size: 21px; margin: 0 0 8px; line-height: 1.4; }
 .card .step-no { display: inline-block; font-size: 12px; font-weight: 800; background: var(--ink); color: var(--paper); padding: 2px 8px; margin-bottom: 6px; }
-.goal { margin: 0 0 12px; color: var(--ink-2); line-height: 1.6; }
-.todo { margin: 0 0 12px; padding: 8px 12px; background: var(--tint); font-size: 14px; line-height: 1.6; }
-.block { margin-top: 14px; }
-.block h4 { font-size: 13px; color: var(--ink-2); margin: 0 0 6px; font-weight: 700; letter-spacing: 0.02em; }
-.files, .checks, .how { margin: 0; padding-left: 20px; line-height: 1.7; }
-.how li + li { margin-top: 4px; }
-.swap { margin: 14px 0 0; background: var(--tint); padding: 10px 12px; line-height: 1.6; font-size: 15px; }
-.warn { margin: 14px 0 0; padding: 10px 12px; line-height: 1.6; font-size: 14px; border: 1px solid var(--line-strong); }
+.goal { margin: 0 0 14px; color: var(--ink-2); line-height: 1.75; }
+.todo { margin: 0 0 14px; padding: 10px 14px; background: var(--tint); font-size: 16px; line-height: 1.7; }
+.block { margin-top: 18px; }
+.block h4 { font-size: 14px; color: var(--ink-2); margin: 0 0 6px; font-weight: 700; letter-spacing: 0.02em; }
+.files, .checks, .how { margin: 0; padding-left: 22px; line-height: 1.75; }
+.files li + li, .checks li + li, .how li + li { margin-top: 4px; }
+.swap { margin: 16px 0 0; background: var(--tint); padding: 12px 14px; line-height: 1.7; font-size: 16px; }
+.warn { margin: 16px 0 0; padding: 12px 14px; line-height: 1.7; font-size: 16px; border: 1px solid var(--line-strong); }
 .warn b { display: block; }
 
 /* 프롬프트 상자 */
-.prompt { border: 1px solid var(--line-strong); margin-bottom: 10px; background: var(--paper); }
-.prompt-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 600; }
-.prompt pre { margin: 0; padding: 12px; font-family: var(--font); font-size: 15px; line-height: 1.65; white-space: pre-wrap; }
-.prompt.long pre { max-height: 320px; overflow: auto; font-size: 14px; }
-.attach { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 1px dashed var(--line); font-size: 13px; }
+.prompt { border: 1px solid var(--line-strong); margin-bottom: 12px; background: var(--paper); }
+.prompt-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 600; }
+.prompt pre { margin: 0; padding: 14px; font-family: var(--font); font-size: 16px; line-height: 1.75; white-space: pre-wrap; }
+.prompt.long pre { max-height: 360px; overflow: auto; font-size: 15px; }
+.attach { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 14px; border-bottom: 1px dashed var(--line); font-size: 14px; }
 .attach .lab { font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
 .attach .chip { border: 1px solid var(--line-strong); padding: 1px 7px; background: var(--paper); }
 .attach .none { color: var(--ink-2); }
 
-/* 오른쪽 칸 */
-.info-col .card { padding: 14px 16px; margin-bottom: 14px; border-color: var(--line-strong); }
-.info-col .card h3 { font-size: 16px; }
-.info-col .goal, .info-col .checks { font-size: 14px; }
-
-/* 중간 화면: 오른쪽 칸을 제목 아래로 */
-@media (max-width: 1180px) {
-  .shell { grid-template-columns: 190px minmax(0, 1fr); grid-template-areas: "head head" "info info" "nav main" "foot foot"; }
-  .info-col .sticky { position: static; max-height: none; }
-  .info-col #aside { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-  .info-col .card { margin-bottom: 0; }
-  .info-col { margin-bottom: 24px; }
-}
-/* 좁은 화면: 한 줄로 쌓기, 목차는 가로 버튼 */
+/* 좁은 화면 */
 @media (max-width: 760px) {
-  .shell { grid-template-columns: 1fr; grid-template-areas: "head" "info" "nav" "main" "foot"; padding: 32px 16px 64px; }
-  .page { padding: 32px 16px 64px; }
+  .shell, .page { padding: 32px 16px 64px; }
   .hero h1 { font-size: 30px; }
-  .sticky { position: static; max-height: none; }
-  #toc { flex-direction: row; flex-wrap: wrap; gap: 6px; }
-  #toc a { border: 1px solid var(--line-strong); }
-  .part .cards { grid-template-columns: 1fr; }
-  .rule-body div + div, .flow li + li { border-left: 0; }
+  .page-head h1 { font-size: 27px; }
+  .card { padding: 18px 16px; }
 }
 
 /* ── 바이트 계산기 ── */
@@ -143,8 +108,7 @@
 @media (max-width: 720px) { .tool-grid { grid-template-columns: 1fr; } }
 
 @media print {
-  #toc, .copy-btn, .nav-col { display: none; }
-  .shell { display: block; }
+  .copy-btn, .page-links { display: none; }
   .card { break-inside: avoid; }
 }
 
