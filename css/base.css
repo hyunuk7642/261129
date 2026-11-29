@@ -1,0 +1,56 @@
+/*
+ * base.css — 모든 페이지가 함께 쓰는 기본 스타일
+ * 원칙: 흰 바탕, 검정 네모, 얇은 선. 평소에는 흑백만 씁니다.
+ * 색 네 가지는 상자를 클릭했을 때만 js/pick.js가 그중 하나를 무작위로 골라 칠합니다.
+ * 색 선·색 띠·색 꼬리표는 쓰지 않습니다(.claude/skills/site-design/SKILL.md).
+ */
+:root {
+  --red: #f25022;
+  --green: #7fba00;
+  --blue: #00a4ef;
+  --yellow: #ffb900;
+  --pick: var(--yellow);  /* 클릭한 상자의 색 — js/pick.js가 상자마다 바꿉니다 */
+
+  --ink: #111;          /* 본문 글자 */
+  --ink-2: #555;        /* 보조 글자 */
+  --ink-3: #6f6f6f;     /* 흐린 글자 */
+  --line: #d9d9d9;      /* 얇은 선 */
+  --line-strong: #111;  /* 굵은 선 */
+  --paper: #fff;        /* 바탕 */
+  --tint: #f4f4f4;      /* 아주 옅은 회색 칸 */
+  --font: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;          /* 한국어 낱말이 중간에 끊기지 않게 */
+  overflow-wrap: break-word;
+}
+
+a { color: inherit; }
+strong { font-weight: 700; }
+code { font-family: inherit; background: var(--tint); padding: 1px 5px; border: 1px solid var(--line); font-size: 0.92em; }
+
+/* 복사 버튼 */
+.copy-btn {
+  font: inherit;
+  font-size: 13px;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 4px 10px;
+  cursor: pointer;
+  flex: none;
+}
+.copy-btn:hover, .copy-btn:focus-visible { background: var(--ink); color: var(--paper); }
+
+/* 클릭한 상자: 무작위 색으로 칠하고 글자는 검정(네 색 모두 검정 글자와 대비가 충분함) */
+.is-picked, .is-picked:hover, .is-picked:focus-visible { background: var(--pick) !important; color: var(--ink) !important; }
+
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Copilot 실습 안내 — 프롬프트 모음</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-source="PRACTICE">
+  <!--
+    넓은 화면: [왼쪽 목차] [가운데 카드 2열] [오른쪽 늘 보이는 원칙]
+    좁은 화면: 위에서 아래로 한 줄씩 쌓입니다 (css/pages.css의 .shell)
+    카드 내용은 data/practice.js, 프롬프트 문구는 data/prompts.js에 있습니다.
+  -->
+  <div class="shell">
+    <header class="shell-head page-head">
+      <div class="kicker">1 · Copilot 채팅 · Microsoft 365 A3 학교 계정</div>
+      <h1>Copilot 실습 안내 — 프롬프트 모음</h1>
+      <p>교사 업무 기준 실습입니다. 프롬프트 오른쪽 [복사]를 눌러 Copilot에 붙여 넣으세요. [대괄호]는 내 업무에 맞게 바꿉니다.
+         상자마다 <b>첨부 n/3</b>에 붙일 파일을 적어 두었습니다 — Copilot은 한 메시지에 파일을 3개까지만 붙일 수 있습니다.</p>
+    </header>
+
+    <aside class="nav-col">
+      <div class="sticky">
+        <h4 class="col-title">목차</h4>
+        <nav id="toc" aria-label="실습 목차"></nav>
+        <h4 class="col-title">바로가기</h4>
+        <div class="quick">
+          <a href="index.html">처음으로</a>
+          <a href="agent.html">Agent Builder 안내</a>
+          <a href="tools/neis-byte.html">바이트 계산기</a>
+        </div>
+      </div>
+    </aside>
+
+    <main id="cards"></main>
+
+    <aside class="info-col">
+      <div class="sticky"><div id="aside"></div></div>
+    </aside>
+
+    <footer class="shell-foot page-foot">
+      출처: 2026. 11. 27. 성수고 교직원 연수의 교사 실습(senGPT용)을 Microsoft Copilot에 맞게 고쳤습니다. 실습 자료는 모두 연수용 가상 자료입니다.
+      Copilot이 만든 Word·Excel 파일과 계산 결과는 초안입니다. 금액·기한·조항은 원문과 대조하세요.
+    </footer>
+  </div>
+
+  <script src="data/prompts.js"></script>
+  <script src="data/practice.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/pick.js"></script>
+</body>
+</html>
