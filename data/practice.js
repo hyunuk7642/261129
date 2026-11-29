@@ -103,7 +103,7 @@ window.PRACTICE = [
       { label: '정하준 상담 내용(가상).pdf', href: M + 'counsel-2.pdf', download: '정하준 상담 내용(가상).pdf' },
       { label: '최지우 상담 내용(가상).pdf', href: M + 'counsel-3.pdf', download: '최지우 상담 내용(가상).pdf' },
       { label: '한지민 상담 내용(가상).pdf', href: M + 'counsel-4.pdf', download: '한지민 상담 내용(가상).pdf' },
-      { label: '기초조사(가상).pdf — 행동특성 쓸 때 함께', href: M + 'basic-survey.pdf', download: '기초조사(가상).pdf' },
+      { label: '기초조사(가상).xlsx — 행동특성 쓸 때 함께', href: M + 'basic-survey.xlsx', download: '기초조사(가상).xlsx' },
       { label: '나이스 바이트 계산기', href: 'tools/neis-byte.html' }
     ],
     prompts: [{ id: 'counsel_record', attach: ['권나윤 상담 내용.pdf'] }],
@@ -115,11 +115,11 @@ window.PRACTICE = [
     goal: '관찰 메모 + 기재요령 = 파일 2개로 초안을 받고, 바이트는 계산기로 재서 숫자로 줄이게 합니다.',
     files: [
       { label: '생기부 기재요령 요약.pdf', href: M + 'record-guidelines.pdf', download: '생기부 기재요령 요약.pdf' },
-      { label: '발표 스크립트 STT(가상).pdf — 관찰 메모 대신', href: M + 'presentation-stt.pdf', download: '발표 스크립트 STT(가상).pdf' },
+      { label: '발표 스크립트 STT(가상).xlsx — 관찰 메모 대신', href: M + 'presentation-stt.xlsx', download: '발표 스크립트 STT(가상).xlsx' },
       { label: '나이스 바이트 계산기', href: 'tools/neis-byte.html' }
     ],
     prompts: [
-      { id: 'record_draft', attach: ['발표 스크립트 STT.pdf', '기재요령 요약.pdf'] },
+      { id: 'record_draft', attach: ['발표 스크립트 STT.xlsx', '기재요령 요약.pdf'] },
       { id: 'record_count', attach: [] },
       { id: 'record_trim', attach: [] }
     ],
@@ -139,9 +139,9 @@ window.PRACTICE = [
     part: '3. 학급·업무 문서',
     title: '제각각인 학생 명단 정리',
     goal: '가상 명단으로만 정리해 봅니다. 연락처가 든 실제 명단은 올리지 않고 엑셀 수식을 받습니다.',
-    files: [{ label: '학생 명단 정제 전(가상).pdf', href: M + 'messy-roster.pdf', download: '학생 명단 정제 전(가상).pdf' }],
+    files: [{ label: '학생 명단 정제 전(가상).xlsx', href: M + 'messy-roster.xlsx', download: '학생 명단 정제 전(가상).xlsx' }],
     prompts: [
-      { id: 'roster_clean', attach: ['명단 정제 전(가상).pdf'] },
+      { id: 'roster_clean', attach: ['명단 정제 전(가상).xlsx'] },
       { id: 'roster_formula', attach: [] }
     ],
     checks: ['받은 수식을 가상 명단에 먼저 넣어 결과 확인', '실제 명단은 내 엑셀에서 수식으로만']
@@ -156,7 +156,7 @@ window.PRACTICE = [
       { label: '상품 화면 3.pdf', href: M + 'purchase-item-3.pdf', download: '상품 화면 3.pdf' },
       { label: '상품 화면 4.pdf', href: M + 'purchase-item-4.pdf', download: '상품 화면 4.pdf' },
       { label: '상품 화면 5.pdf', href: M + 'purchase-item-5.pdf', download: '상품 화면 5.pdf' },
-      { label: '품목내역 양식.pdf', href: M + 'purchase-form.pdf', download: '품목내역 양식.pdf' },
+      { label: '품목내역 양식.xlsx', href: M + 'purchase-form.xlsx', download: '품목내역 양식.xlsx' },
       { label: '품의 수문 예시.pdf', href: M + 'purchase-memo-example.pdf', download: '품의 수문 예시.pdf' }
     ],
     prompts: [
