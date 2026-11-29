@@ -9,7 +9,8 @@
 </head>
 <body data-source="PRACTICE">
   <!--
-    가운데 한 칼럼: 카드가 위에서 아래로 하나씩 이어집니다 (css/pages.css의 .shell)
+    넓은 화면: [왼쪽 목차·바로가기] [가운데 카드 한 줄에 하나씩] [오른쪽 늘 보이는 원칙]
+    좁은 화면: 위에서 아래로 한 줄씩 쌓입니다 (css/pages.css의 .shell)
     카드 내용은 data/practice.js, 프롬프트 문구는 data/prompts.js에 있습니다.
   -->
   <div class="shell">
@@ -20,7 +21,25 @@
          상자마다 <b>첨부 n/3</b>에 붙일 파일을 적어 두었습니다 — Copilot은 한 메시지에 파일을 3개까지만 붙일 수 있습니다.</p>
     </header>
 
+    <aside class="nav-col">
+      <div class="sticky">
+        <h4 class="col-title">목차</h4>
+        <nav id="toc" aria-label="실습 목차"></nav>
+        <h4 class="col-title">바로가기</h4>
+        <div class="quick">
+          <a href="index.html">처음으로</a>
+          <a href="agent.html">Agent Builder 안내</a>
+          <a href="notebook.html">전자 필기장</a>
+          <a href="tools/neis-byte.html">바이트 계산기</a>
+        </div>
+      </div>
+    </aside>
+
     <main id="cards"></main>
+
+    <aside class="info-col">
+      <div class="sticky"><div id="aside"></div></div>
+    </aside>
 
     <footer class="shell-foot page-foot">
       <nav class="page-links" aria-label="바로가기"><a href="index.html">처음으로</a> · <a href="agent.html">Agent Builder 안내</a> · <a href="notebook.html">전자 필기장</a> · <a href="tools/neis-byte.html">바이트 계산기</a></nav>

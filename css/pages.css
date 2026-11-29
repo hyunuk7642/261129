@@ -46,8 +46,44 @@ body { font-size: 17px; line-height: 1.7; }
 
 .page-foot { margin-top: 40px; font-size: 13px; color: var(--ink-3); border-top: 1px solid var(--line); padding-top: 12px; line-height: 1.7; }
 
-/* ── 실습 안내·Agent Builder: 가운데 한 칼럼 ──────────────── */
-.shell { max-width: calc(var(--col) + 64px); margin: 0 auto; padding: 48px 32px 96px; }
+/* ── 실습 안내·Agent Builder·전자 필기장: 넓은 화면 3단 ──────────
+   [왼쪽 목차·바로가기 210px] [가운데 카드 — 글 폭 720px, 한 줄에 하나씩] [오른쪽 늘 보이는 원칙 290px]   */
+.shell {
+  max-width: calc(210px + var(--col) + 290px + 64px + 64px); margin: 0 auto; padding: 48px 32px 96px;
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr) 290px;
+  grid-template-areas: "head head head" "nav main info" "foot foot foot";
+  column-gap: 32px;
+}
+.shell-head { grid-area: head; }
+.nav-col { grid-area: nav; }
+#cards { grid-area: main; min-width: 0; }
+.info-col { grid-area: info; }
+.shell-foot { grid-area: foot; }
+.sticky { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow: auto; }
+
+.col-title { font-size: 12px; color: var(--ink-2); font-weight: 700; letter-spacing: 0.04em; margin: 0 0 8px; }
+#toc { display: flex; flex-direction: column; margin-bottom: 24px; }
+#toc a { text-decoration: none; font-size: 14px; border-left: 3px solid var(--line); padding: 8px 10px; line-height: 1.4; }
+#toc a:hover { background: var(--tint); }
+#toc a.active { background: var(--ink); color: var(--paper); border-left-color: var(--ink); font-weight: 700; }
+.quick { display: flex; flex-direction: column; gap: 6px; }
+.quick a { font-size: 14px; text-decoration: none; border: 1px solid var(--line-strong); padding: 6px 10px; }
+.quick a:hover { background: var(--ink); color: var(--paper); }
+
+/* 오른쪽 칸 카드는 조금 작게 */
+.info-col .card { padding: 14px 16px; margin-bottom: 14px; border-color: var(--line-strong); }
+.info-col .card h3 { font-size: 16px; }
+.info-col .goal, .info-col .checks, .info-col .files { font-size: 14px; }
+
+/* 중간 화면: 오른쪽 칸을 제목 아래로 */
+@media (max-width: 1180px) {
+  .shell { grid-template-columns: 190px minmax(0, 1fr); grid-template-areas: "head head" "info info" "nav main" "foot foot"; }
+  .info-col .sticky { position: static; max-height: none; }
+  .info-col #aside { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .info-col .card { margin-bottom: 0; }
+  .info-col { margin-bottom: 24px; }
+}
 .page-links { margin-bottom: 8px; font-size: 15px; color: var(--ink); }
 .page-links a { font-weight: 600; }
 
@@ -83,6 +119,10 @@ body { font-size: 17px; line-height: 1.7; }
 
 /* 좁은 화면 */
 @media (max-width: 760px) {
+  .shell { grid-template-columns: 1fr; grid-template-areas: "head" "info" "nav" "main" "foot"; }
+  .sticky { position: static; max-height: none; }
+  #toc { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+  #toc a { border: 1px solid var(--line-strong); }
   .shell, .page { padding: 32px 16px 64px; }
   .hero h1 { font-size: 30px; }
   .page-head h1 { font-size: 27px; }
@@ -108,7 +148,8 @@ body { font-size: 17px; line-height: 1.7; }
 @media (max-width: 720px) { .tool-grid { grid-template-columns: 1fr; } }
 
 @media print {
-  .copy-btn, .page-links { display: none; }
+  .copy-btn, .page-links, .nav-col { display: none; }
+  .shell { display: block; }
   .card { break-inside: avoid; }
 }
 
@@ -185,7 +226,12 @@ body { font-size: 17px; line-height: 1.7; }
 .d-src { margin-top: 28px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
 
 /* 넓은 화면: 패널이 열리면 본문을 왼쪽으로 비켜서 카드와 패널을 나란히 봄 */
-@media (min-width: 1300px) { body.drawer-open { padding-right: 600px; } }
+/* 패널이 열리면 오른쪽 칸 자리를 패널이 씀 */
+@media (min-width: 1300px) {
+  body.drawer-open { padding-right: 600px; }
+  body.drawer-open .shell { grid-template-columns: 190px minmax(0, 1fr); grid-template-areas: "head head" "nav main" "foot foot"; }
+  body.drawer-open .info-col { display: none; }
+}
 @media print { .drawer, .detail-btn { display: none; } }
 
 /* ── 마우스를 올리면 나타나는 Microsoft 로고 모양(네 색 네모 2×2) — MS 연수라서(사용자 요청) ──

@@ -13,7 +13,7 @@
 window.AGENT = [
   /* ───────── 시작 전 ───────── */
   {
-    part: '알아 둘 점', detail: 'start',
+    part: '알아 둘 점', place: 'aside', detail: 'start',
     title: '준비물과 전체 흐름',
     goal: '브라우저 탭 2개(Copilot 탭 / OneDrive 탭)를 오가며 12단계로 진행합니다.',
     checks: [
@@ -24,7 +24,7 @@ window.AGENT = [
     ]
   },
   {
-    part: '알아 둘 점',
+    part: '알아 둘 점', place: 'aside',
     title: 'A3 학교 계정에서 되는 것',
     goal: 'A3에는 Microsoft Copilot Chat이 들어 있습니다. 에이전트는 무엇을 근거로 삼느냐에 따라 달라집니다.',
     checks: [
@@ -36,7 +36,7 @@ window.AGENT = [
     ]
   },
   {
-    part: '알아 둘 점',
+    part: '알아 둘 점', place: 'aside',
     title: '구성 칸 한눈에',
     goal: 'Agent Builder 오른쪽 [구성] 탭의 칸입니다.',
     checks: [
@@ -50,7 +50,7 @@ window.AGENT = [
     ]
   },
   {
-    part: '알아 둘 점',
+    part: '알아 둘 점', place: 'aside',
     title: '파일 3개 규칙과 에이전트',
     goal: '에이전트를 쓰면 파일 칸을 아낄 수 있습니다.',
     checks: [
