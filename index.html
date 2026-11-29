@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Copilot으로 교사 업무 가볍게</title>
-  <meta name="description" content="Microsoft 365 A3 학교 계정의 Copilot과 Agent Builder로 교사 업무를 줄이는 실습 안내와 프롬프트 모음">
+  <meta name="description" content="Microsoft 365 A3 학교 계정의 Copilot·Agent Builder·전자 필기장으로 교사 업무를 줄이는 실습 안내와 프롬프트 모음">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/pages.css">
 </head>
 <body>
   <div class="page">
     <header class="page-head hero">
-      <div class="kicker">Microsoft 365 A3 학교 계정 · Copilot · Agent Builder · OneDrive</div>
+      <div class="kicker">Microsoft 365 A3 학교 계정 · Copilot · Agent Builder · OneDrive · 전자 필기장</div>
       <h1>Copilot으로 교사 업무 가볍게</h1>
       <p>Copilot 채팅으로 시작하고, Agent Builder로 나만의 비서를 만들고, OneDrive로 학생 제출물까지 이어 봅니다.
          모든 프롬프트는 [복사]해서 바로 붙여 넣을 수 있습니다.</p>
@@ -33,8 +33,13 @@
         <strong>제출받고 피드백하기</strong>
         <span>파일 요청 링크로 학생 보고서를 모으고, / 로 3명씩 불러와 피드백</span>
       </a>
+      <a href="notebook.html">
+        <span class="num">4 · Copilot 전자 필기장</span>
+        <strong>학교 계획서 22개를 한 필기장에</strong>
+        <span>zip을 풀어 참조로 넣고 → 지침 → 목록표·월별 일정·의무교육·새 계획서 초안까지</span>
+      </a>
       <a href="tools/neis-byte.html">
-        <span class="num">4 · 도구</span>
+        <span class="num">5 · 도구</span>
         <strong>나이스 바이트 계산기</strong>
         <span>세특 분량 확인 · AI에게 "몇 바이트 줄여 줘"라고 보낼 문장 만들기</span>
       </a>
@@ -42,8 +47,8 @@
 
     <section class="downloads" aria-labelledby="dl-title">
       <h2 id="dl-title">실습 자료 내려받기</h2>
-      <button type="button" class="dl-all" id="dl-all" data-count="32">
-        <strong>자료 32개 모두 내려받기</strong>
+      <button type="button" class="dl-all" id="dl-all" data-count="33">
+        <strong>자료 33개 모두 내려받기</strong>
         <span>파일마다 따로 받아집니다 · 브라우저가 "여러 파일 다운로드"를 물으면 [허용]</span>
       </button>
       <table class="dl-table">
@@ -72,9 +77,12 @@
             <li><a href="materials/purchase-form.xlsx" download="품목내역 양식.xlsx">품목내역 양식.xlsx</a></li>
             <li><a href="materials/purchase-memo-example.pdf" download="품의 수문 예시.pdf">품의 수문 예시.pdf</a></li>
           </ul></td></tr>
+          <tr><td>06 전자 필기장</td><td><ul>
+            <li><a href="materials/notebook-school-plans.zip" download="학교 계획서 22개(블라인드).zip">학교 계획서 22개(블라인드).zip</a> — 압축을 풀어 Word 22개를 필기장 참조로 넣기</li>
+          </ul></td></tr>
         </tbody>
       </table>
-      <p class="dl-note">모두 연수용 가상 자료이고, 압축 없이 파일마다 바로 받습니다(엑셀은 엑셀 그대로, 상담 STT는 txt, 기재요령 요약은 md, 나머지는 PDF). Copilot에 붙일 때도 받은 파일을 그대로 올리면 됩니다(한 메시지에 3개까지). 교과서 PDF와 가정통신문은 선생님 자료를 씁니다.</p>
+      <p class="dl-note">모두 연수용 가상 자료이고, 압축 없이 파일마다 바로 받습니다(엑셀은 엑셀 그대로, 상담 STT는 txt, 기재요령 요약은 md, 전자 필기장 자료만 zip, 나머지는 PDF). Copilot에 붙일 때도 받은 파일을 그대로 올리면 됩니다(한 메시지에 3개까지). 교과서 PDF와 가정통신문은 선생님 자료를 씁니다.</p>
     </section>
 
     <section class="rule" aria-labelledby="rule-title">
@@ -99,11 +107,12 @@
         <li><b>OneDrive 파일 요청</b>제출 링크를 안내에 넣기</li>
         <li><b>/ 로 피드백</b>제출물 3명씩 읽고 피드백</li>
         <li><b>공유</b>채팅 링크로 학생·동료에게</li>
+        <li><b>전자 필기장</b>자료 묶음을 참조로 넣고 계속 묻기</li>
       </ol>
     </section>
 
     <footer class="page-foot">
-      출처: 2026. 11. 27. 성수고 교직원 연수 자료의 교사 실습(senGPT 실습을 Copilot에 맞게 다시 짬), Notion 「성신여고 Agent Builder 261015」·「신진과학기술고등학교 연수」, Microsoft Learn(Agent Builder·Copilot Chat 라이선스).
+      출처: 2026. 11. 27. 성수고 교직원 연수 자료의 교사 실습(senGPT 실습을 Copilot에 맞게 다시 짬), Notion 「성신여고 Agent Builder 261015」·「신진과학기술고등학교 연수」, Microsoft Learn·지원 문서(Agent Builder·Copilot Chat 라이선스·Copilot Notebooks).
       Agent Builder 메뉴와 지식 원본 종류는 학교 라이선스와 관리자 설정에 따라 다를 수 있습니다.
     </footer>
   </div>
