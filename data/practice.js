@@ -96,16 +96,16 @@ window.PRACTICE = [
   {
     part: '2. 학교생활기록부',
     title: '상담 녹음 → 누가기록',
-    goal: '상담 STT(PDF)에서 기록에 남길 사실만 골라 500바이트 누가기록을 받습니다. 한 번에 학생 1명씩.',
+    goal: '상담 STT(txt)에서 기록에 남길 사실만 골라 500바이트 누가기록을 받습니다. 한 번에 학생 1명씩.',
     files: [
-      { label: '권나윤 상담 내용(가상).pdf', href: M + 'counsel-1.pdf', download: '권나윤 상담 내용(가상).pdf' },
-      { label: '정하준 상담 내용(가상).pdf', href: M + 'counsel-2.pdf', download: '정하준 상담 내용(가상).pdf' },
-      { label: '최지우 상담 내용(가상).pdf', href: M + 'counsel-3.pdf', download: '최지우 상담 내용(가상).pdf' },
-      { label: '한지민 상담 내용(가상).pdf', href: M + 'counsel-4.pdf', download: '한지민 상담 내용(가상).pdf' },
+      { label: '권나윤 상담 내용(가상).txt', href: M + 'counsel-1.txt', download: '권나윤 상담 내용(가상).txt' },
+      { label: '정하준 상담 내용(가상).txt', href: M + 'counsel-2.txt', download: '정하준 상담 내용(가상).txt' },
+      { label: '최지우 상담 내용(가상).txt', href: M + 'counsel-3.txt', download: '최지우 상담 내용(가상).txt' },
+      { label: '한지민 상담 내용(가상).txt', href: M + 'counsel-4.txt', download: '한지민 상담 내용(가상).txt' },
       { label: '기초조사(가상).xlsx — 행동특성 쓸 때 함께', href: M + 'basic-survey.xlsx', download: '기초조사(가상).xlsx' },
       { label: '나이스 바이트 계산기', href: 'tools/neis-byte.html' }
     ],
-    prompts: [{ id: 'counsel_record', attach: ['권나윤 상담 내용.pdf'] }],
+    prompts: [{ id: 'counsel_record', attach: ['권나윤 상담 내용.txt'] }],
     checks: ['AI가 센 바이트를 계산기로 한 번 더 확인', '성별·가정 이야기 같은 민감한 내용이 빠졌는지']
   },
   {
